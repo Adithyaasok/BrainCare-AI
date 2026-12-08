@@ -40,7 +40,7 @@ This is to certify that the project report entitled **“BrainCare AI: An Intell
 | Dept. of Computer Applications | **Jiss Kuruvilla** | Dept. of Computer Applications |
 | MITS, Kochi | Assistant Professor, MITS | MITS, Kochi |
 
-\
+
 ---
 
 <div style="page-break-after: always;"></div>
