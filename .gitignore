@@ -13,8 +13,9 @@ uploads/
 sample_eeg/
 *.edf
 
-# Presentations & scratch reference assets
+# Presentations, Word docs & scratch reference assets
 *.pptx
+*.docx
 ref_images/
 extracted_sdd_img_*.png
 braincare_architecture.png
@@ -22,9 +23,11 @@ confusion_matrix_and_roc.png
 eeg_waveform_and_welch_psd.png
 sprint*_burndown.png
 
-# Keep only the sample clinical report screenshot in report_images/
-report_images/*
-!report_images/screenshot_clinical_report.png
+# Exclude clinical report sample & scrum/burndown images from report_images/
+report_images/screenshot_clinical_report.png
+report_images/sprint*_burndown.png
+report_images/scrum_*.jpeg
+report_images/logo.jpeg
 
 # One-off Word report & chart generation helper scripts
 build_mits_word_report*.py
