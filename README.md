@@ -3,8 +3,7 @@
 > An AI-powered clinical decision support web application that analyzes multi-channel `.edf` EEG recordings using **XGBoost** to detect epileptic seizures, manage patient records, and generate diagnostic reports for medical professionals.
 
 <div align="center">
-  <img src="./report_images/screenshot_upload.png" width="48%" alt="EEG Upload Screen" />
-  <img src="./report_images/screenshot_clinical_report.png" width="48%" alt="Clinical Diagnostic Report" />
+  <img src="./report_images/screenshot_clinical_report.png" width="520" alt="BrainCare AI Sample Clinical Report" />
 </div>
 
 ---
@@ -15,21 +14,6 @@
 - **Time & Frequency Domain Feature Extraction:** Computes `187` engineered features across `18` standard bipolar channels (`FP1-F7` to `CZ-PZ`) using `4s` windows (`50%` overlap at `256 Hz`), combining statistical metrics (`mean`, `std`, `variance`, `skewness`, `kurtosis`, `line length`) with Welch's Power Spectral Density across `delta`, `theta`, `alpha`, `beta`, and `gamma` bands.
 - **Calibrated Seizure Classification:** Uses a trained `XGBoost` classifier (`seizure_xgboost_model.json`) + `StandardScaler` (`scaler.joblib`) with a calibrated patient-level threshold (`0.760`) to detect seizure epochs and pinpoint exact seizure timestamp intervals (`MM:SS`).
 - **Clinical Management Portal:** Doctor authentication, patient CRUD workflows, historical EEG analysis logs, and printable diagnostic reports backed by **MySQL** and **Bootstrap 5**.
-
----
-
-## System Architecture
-
-<div align="center">
-  <img src="./report_images/system_architecture.png" width="88%" alt="BrainCare AI System Architecture" />
-</div>
-
-### Signal Processing & Model Performance
-
-<div align="center">
-  <img src="./report_images/eeg_psd_waveform.png" width="48%" alt="EEG Waveform and Welch PSD" />
-  <img src="./report_images/cm_roc_curve.png" width="48%" alt="Confusion Matrix and ROC Curve" />
-</div>
 
 ---
 
@@ -57,10 +41,10 @@ BrainCare-AI/
 ├── model_training.ipynb                # XGBoost training & evaluation notebook
 ├── templates/                          # Jinja2 HTML views
 ├── static/                             # Custom CSS assets
-├── report_images/                      # Architecture, ER, model plots & UI screenshots
-├── PROJECT_REPORT_BRAINCARE_AI.md      # Full project report (Markdown)
-├── BrainCare_AI_Mini_Project_Report.docx
-└── seizureprojectppt2.pptx
+├── report_images/
+│   └── screenshot_clinical_report.png  # Sample generated EEG clinical report
+├── PROJECT_REPORT_BRAINCARE_AI.md      # Project documentation (Markdown)
+└── BrainCare_AI_Mini_Project_Report.docx
 ```
 
 ---
@@ -96,5 +80,3 @@ BrainCare-AI/
 
 - [Project Report (Markdown)](./PROJECT_REPORT_BRAINCARE_AI.md)
 - [Mini Project Report (.docx)](./BrainCare_AI_Mini_Project_Report.docx)
-- [Presentation Slides (.pptx)](./seizureprojectppt2.pptx)
-- [ER Diagram](./report_images/er_diagram.png) · [Use Case Diagram](./report_images/use_case_diagram.png)
