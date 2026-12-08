@@ -10,7 +10,6 @@
 
 **Submitted by:**
 **Adithya Asok Kumar**
-**MITS25PMCA002**
 
 **Under the guidance of:**
 **Dr. Sujithra Sankar**
@@ -42,13 +41,6 @@ This is to certify that the project report entitled **“BrainCare AI: An Intell
 | MITS, Kochi | Assistant Professor, MITS | MITS, Kochi |
 
 \
-\
-**Submitted for the Final Viva-Voce Evaluation held on:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
-\
-**External Examiner:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_  
-**Internal Examiner:** \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
-
 ---
 
 <div style="page-break-after: always;"></div>
@@ -60,8 +52,7 @@ I hereby declare that the Mini Project report entitled **“BrainCare AI: An Int
 I further declare that this report is an authentic record of my own research and development work. External sources, algorithms, and references used in this project have been acknowledged and cited appropriately. This report has not previously formed the basis for the award of any degree, diploma, associateship, fellowship, or any other similar title at this or any other University or Institution.
 
 \
-**Adithya Asok Kumar**  
-**Reg. No.: MITS25PMCA002**  
+**Adithya Asok Kumar**    
 *Department of Computer Applications*  
 *Muthoot Institute of Technology and Science, Kochi*  
 
