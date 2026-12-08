@@ -1,0 +1,176 @@
+/* Custom styling for BrainCare AI - Clinical EEG Seizure Detection System */
+
+:root {
+    --clinical-blue: #0d6efd;
+    --clinical-blue-hover: #0b5ed7;
+    --clinical-blue-subtle: #eff6ff;
+    --clinical-blue-border: #bfdbfe;
+    --clinical-gray-bg: #f8fafc;
+    --clinical-border: #e2e8f0;
+    --clinical-border-dashed: #cbd5e1;
+    --clinical-text-dark: #0f172a;
+    --clinical-text-muted: #64748b;
+    --clinical-radius-card: 16px;
+    --clinical-radius-btn: 10px;
+}
+
+body {
+    font-family: 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+/* Clinical 16px Card & Soft Shadow */
+.clinical-card {
+    border-radius: var(--clinical-radius-card) !important;
+    border: 1px solid var(--clinical-border) !important;
+    background-color: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.03);
+}
+
+.clinical-shadow {
+    box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06);
+}
+
+/* Clinical Drag & Drop Upload Zone */
+.clinical-dropzone {
+    border: 2px dashed var(--clinical-border-dashed);
+    border-radius: 14px;
+    background-color: var(--clinical-gray-bg);
+    padding: 38px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.22s ease-in-out;
+    position: relative;
+    user-select: none;
+}
+
+.clinical-dropzone:hover {
+    border-color: var(--clinical-blue);
+    background-color: var(--clinical-blue-subtle);
+}
+
+.clinical-dropzone.dragover {
+    border-color: var(--clinical-blue) !important;
+    background-color: #e0f2fe !important;
+    box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.15);
+}
+
+.clinical-dropzone .upload-icon-wrapper {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 16px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--clinical-border);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease;
+}
+
+.clinical-dropzone:hover .upload-icon-wrapper {
+    transform: translateY(-2px);
+    border-color: var(--clinical-blue-border);
+}
+
+/* Primary Clinical Action Button */
+.btn-clinical-primary {
+    background-color: var(--clinical-blue);
+    color: #ffffff;
+    border: 1px solid var(--clinical-blue);
+    border-radius: var(--clinical-radius-btn);
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 13px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 2px 6px rgba(13, 110, 253, 0.25);
+    width: 100%;
+}
+
+.btn-clinical-primary:hover {
+    background-color: var(--clinical-blue-hover);
+    border-color: var(--clinical-blue-hover);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(13, 110, 253, 0.35);
+    transform: translateY(-1px);
+}
+
+/* Secondary Action Button - White with Gray Border & Blue Hover */
+.btn-clinical-secondary {
+    background-color: #ffffff;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--clinical-radius-btn);
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 11px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+    text-decoration: none;
+}
+
+.btn-clinical-secondary:hover {
+    border-color: var(--clinical-blue);
+    color: var(--clinical-blue);
+    background-color: var(--clinical-blue-subtle);
+    transform: translateY(-1px);
+}
+
+/* Patient Selector Input Group */
+.clinical-input-group {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background: #ffffff;
+}
+
+.clinical-input-group:focus-within {
+    border-color: var(--clinical-blue);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
+}
+
+.clinical-input-group .input-group-text {
+    background-color: #f8fafc;
+    border: none;
+    border-right: 1px solid #e2e8f0;
+    color: var(--clinical-blue);
+    padding: 0.65rem 1rem;
+}
+
+.clinical-input-group .form-select,
+.clinical-input-group .form-control {
+    border: none;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.95rem;
+}
+
+.clinical-input-group .form-select:focus,
+.clinical-input-group .form-control:focus {
+    box-shadow: none;
+}
+
+/* Status Badges */
+.badge-seizure {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+    font-weight: 600;
+}
+
+.badge-normal {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    font-weight: 600;
+}

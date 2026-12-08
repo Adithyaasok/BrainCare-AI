@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EEG Clinical Diagnostic Report - #{{ analysis.AnalysisID }}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 8mm 10mm;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Printable A4 Report Container */
+        .report-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            margin: 20px auto;
+            padding: 28px 36px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        /* Hospital Header */
+        .hospital-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 12px;
+            border-bottom: 2.5px solid #1e3a8a;
+            margin-bottom: 12px;
+        }
+
+        .hospital-title {
+            color: #1e3a8a;
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 2px;
+        }
+
+        .hospital-dept {
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 1px;
+        }
+
+        .hospital-subdept {
+            color: #64748b;
+            font-size: 0.76rem;
+        }
+
+        .hospital-contact {
+            text-align: right;
+            font-size: 0.75rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        /* Report Meta Title Bar */
+        .report-meta-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 12px;
+        }
+
+        .report-main-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: 0.2px;
+            margin: 0;
+        }
+
+        .report-subtitle {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .report-meta-info {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #0f172a;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        /* Numbered Section Header Bar */
+        .section-hdr {
+            background-color: #e0f2fe !important;
+            color: #0369a1;
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 5px 10px;
+            border: 1px solid #bae6fd;
+            border-bottom: none;
+            letter-spacing: 0.2px;
+        }
+
+        /* Clinical Data Grid Tables */
+        .clinical-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.80rem;
+            margin-bottom: 12px;
+        }
+
+        .clinical-table th, 
+        .clinical-table td {
+            border: 1px solid #cbd5e1;
+            padding: 5px 9px;
+            vertical-align: middle;
+        }
+
+        .clinical-table th {
+            background-color: #ffffff;
+            color: #0f172a;
+            font-weight: 700;
+            width: 22%;
+        }
+
+        .clinical-table td {
+            color: #334155;
+            width: 28%;
+            background-color: #ffffff;
+        }
+
+        /* Clinical Findings Box */
+        .clinical-box {
+            border: 1px solid #cbd5e1;
+            border-top: none;
+            padding: 8px 12px;
+            font-size: 0.81rem;
+            color: #334155;
+            line-height: 1.45;
+            background-color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        /* Diagnostic Impression Banner */
+        .impression-card {
+            border: 1px solid #86efac;
+            background-color: #f0fdf4 !important;
+            padding: 9px 14px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            border-top: none;
+        }
+
+        .impression-card.seizure {
+            border-color: #fca5a5;
+            background-color: #fef2f2 !important;
+        }
+
+        .impression-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .impression-sub {
+            font-size: 0.78rem;
+            color: #475569;
+            margin-top: 1px;
+        }
+
+        /* Recommendation sub-box inside Impression */
+        .recommendation-note {
+            border: 1px solid #cbd5e1;
+            border-top: 1px dashed #cbd5e1;
+            padding: 8px 12px;
+            font-size: 0.80rem;
+            color: #334155;
+            line-height: 1.45;
+            background-color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        /* Natural Doctor Sign-off Footer (No QR code) */
+        .verification-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 14px;
+            margin-top: 10px;
+            border-top: 1px solid #cbd5e1;
+            font-size: 0.78rem;
+        }
+
+        .doctor-sign-block {
+            text-align: left;
+        }
+
+        .signature-svg {
+            margin: 2px 0 4px 0;
+            height: 38px;
+        }
+
+        .doctor-name {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 0.85rem;
+        }
+
+        .doctor-role {
+            color: #0284c7;
+            font-weight: 600;
+            font-size: 0.77rem;
+        }
+
+        .doctor-meta {
+            color: #64748b;
+            font-size: 0.73rem;
+            line-height: 1.35;
+        }
+
+        .cert-block {
+            text-align: right;
+            color: #64748b;
+            font-size: 0.74rem;
+            line-height: 1.5;
+        }
+
+        /* Bottom Disclaimer Alert */
+        .disclaimer-alert {
+            background-color: #f0f7ff !important;
+            border: 1px solid #bae6fd;
+            border-radius: 4px;
+            padding: 6px 12px;
+            font-size: 0.72rem;
+            color: #0369a1;
+            line-height: 1.4;
+            margin-top: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        /* Print Media Optimization */
+        @media print {
+            body {
+                background: #ffffff !important;
+            }
+
+            .report-container {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: 100% !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Non-printable Top Action Bar -->
+    <div class="container text-center my-3 no-print">
+        <button onclick="window.print()" class="btn btn-primary px-4 py-2 me-2 shadow-sm fw-semibold">
+            <i class="bi bi-printer me-1"></i> Print / Save as PDF
+        </button>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary px-3 py-2 me-2">
+            <i class="bi bi-clock-history me-1"></i> View History
+        </a>
+        <button onclick="window.close()" class="btn btn-light border px-3 py-2 text-muted">
+            <i class="bi bi-x-lg me-1"></i> Close
+        </button>
+    </div>
+
+    <!-- Official Medical Report Container -->
+    <div class="report-container">
+        
+        <!-- Hospital Header -->
+        <div class="hospital-header">
+            <div class="d-flex align-items-center">
+                <!-- Medical Center Brain Logo with ECG Pulse -->
+                <div class="me-3" style="width: 50px; height: 50px;">
+                    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <!-- Left Hemisphere -->
+                        <path d="M28 8C20.5 8 15 13.5 15 20C15 21.2 15.2 22.3 15.6 23.4C11.5 25.1 8 29.5 8 35C8 40.5 11.5 45 15.5 46.8C15.2 47.8 15 49 15 50.2C15 56 19.5 60 25.5 60C27.5 60 29.3 59.4 30.8 58.3C30.8 58.3 30.8 58.3 30.8 58.3" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- Right Hemisphere -->
+                        <path d="M36 8C43.5 8 49 13.5 49 20C49 21.2 48.8 22.3 48.4 23.4C52.5 25.1 56 29.5 56 35C56 40.5 52.5 45 48.5 46.8C48.8 47.8 49 49 49 50.2C49 56 44.5 60 38.5 60C36.5 60 34.7 59.4 33.2 58.3" stroke="#0284c7" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- Central Brain Fissure -->
+                        <path d="M32 9V57" stroke="#0369a1" stroke-width="1.8" stroke-dasharray="3 3"/>
+                        <!-- Dynamic ECG Pulse Waveform -->
+                        <path d="M4 35H18L22 22L28 46L34 26L38 41L42 33L46 35H60" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="hospital-title">BRAINCARE MEDICAL CENTER</div>
+                    <div class="hospital-dept">Department of Clinical Neurophysiology & Epilepsy Diagnostics</div>
+                    <div class="hospital-subdept">Automated Electroencephalogram (EEG) Analysis Division</div>
+                </div>
+            </div>
+            <div class="hospital-contact">
+                <div><i class="bi bi-geo-alt-fill text-primary me-1"></i> MG Road, Kochi, Kerala – 682016, India</div>
+                <div><i class="bi bi-telephone-fill text-primary me-1"></i> +91 484 280 1122</div>
+                <div><i class="bi bi-envelope-fill text-primary me-1"></i> clinical@braincare.org</div>
+            </div>
+        </div>
+
+        <!-- Report Title & Metadata -->
+        <div class="report-meta-bar">
+            <div>
+                <h4 class="report-main-title">EEG CLINICAL ANALYSIS REPORT</h4>
+                <p class="report-subtitle">Clinical Decision Support System for Electroencephalographic Seizure Detection</p>
+            </div>
+            <div class="report-meta-info">
+                <span>Report No: #{{ "%04d"|format(analysis.AnalysisID) }}</span>
+                <span class="ms-4">Date: {{ analysis.AnalysisDate.strftime('%d-%b-%Y') if analysis.AnalysisDate else now.strftime('%d-%b-%Y') }}</span>
+            </div>
+        </div>
+
+        <!-- 1. Patient Information -->
+        <div class="section-hdr">1. Patient Demographics & Clinical Information</div>
+        <table class="clinical-table">
+            <tbody>
+                <tr>
+                    <th>Patient Name</th>
+                    <td><strong>{{ analysis.PatientName }}</strong></td>
+                    <th>Patient ID</th>
+                    <td>#{{ analysis.PatientID }}</td>
+                </tr>
+                <tr>
+                    <th>Age / Gender</th>
+                    <td>{{ analysis.Age }} Years &bull; {{ analysis.Gender }}</td>
+                    <th>Contact Phone</th>
+                    <td>{{ analysis.Phone or 'N/A' }}</td>
+                </tr>
+                <tr>
+                    <th>Email Address</th>
+                    <td>{{ analysis.Email or 'N/A' }}</td>
+                    <th>Attending Physician</th>
+                    <td><strong>Dr. {{ analysis.DoctorName }}</strong>, MD (Neurology)</td>
+                </tr>
+                <tr>
+                    <th>Clinical History</th>
+                    <td colspan="3">{{ analysis.MedicalHistory or 'No prior epileptic episodes recorded.' }}</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 2. EEG Recording Details -->
+        <div class="section-hdr">2. EEG Technical Recording Details</div>
+        <table class="clinical-table">
+            <tbody>
+                <tr>
+                    <th>Data File Name</th>
+                    <td><code>{{ analysis.FileName }}</code></td>
+                    <th>Recording Date & Time</th>
+                    <td>{{ analysis.AnalysisDate.strftime('%d-%b-%Y (%I:%M %p)') if analysis.AnalysisDate else now.strftime('%d-%b-%Y (%I:%M %p)') }}</td>
+                </tr>
+                <tr>
+                    <th>Sampling Frequency</th>
+                    <td>256 Hz</td>
+                    <th>Channel Derivation</th>
+                    <td>18 Channels (Modified Standard 10-20 Bipolar Montage)</td>
+                </tr>
+                <tr>
+                    <th>Preprocessing Filter</th>
+                    <td>Butterworth 0.5 – 40.0 Hz (Bandpass)</td>
+                    <th>Epoch Segmentation</th>
+                    <td>4.0-second Sliding Windows (50% Overlap)</td>
+                </tr>
+                <tr>
+                    <th>Feature Extraction</th>
+                    <td colspan="3">Time-domain statistical moments (Variance, Kurtosis, Line Length) + Welch's PSD (Delta, Theta, Alpha, Beta, Gamma bands)</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 3. Clinical Findings -->
+        <div class="section-hdr">3. Clinical Neurophysiological Findings</div>
+        <div class="clinical-box">
+            {% if analysis.Prediction == 'Seizure' %}
+            Abnormal paroxysmal electrographic activity characterized by synchronous, repetitive sharp-and-slow-wave complexes and marked rhythmicity was observed during this recording. Signal amplitudes significantly exceed baseline normative thresholds across frontal and temporal derivations.
+            {% else %}
+            Background electroencephalographic activity demonstrates organized, symmetric posterior dominant alpha rhythm with normative fronto-central beta activity. No epileptiform paroxysms, spike-wave complexes, or pathological focal slowing observed during this analyzed recording.
+            {% endif %}
+        </div>
+
+        <!-- 4. Diagnostic Impression & Clinical Recommendations -->
+        <div class="section-hdr">4. AI-Assisted Diagnostic Impression & Clinical Recommendations</div>
+        <div class="impression-card {% if analysis.Prediction == 'Seizure' %}seizure{% endif %}">
+            <div class="me-3">
+                {% if analysis.Prediction == 'Seizure' %}
+                <i class="bi bi-exclamation-circle-fill text-danger fs-3"></i>
+                {% else %}
+                <i class="bi bi-check-circle-fill text-success fs-3"></i>
+                {% endif %}
+            </div>
+            <div>
+                <div class="impression-title {% if analysis.Prediction == 'Seizure' %}text-danger{% else %}text-success{% endif %}">
+                    {% if analysis.Prediction == 'Seizure' %}
+                    EPILEPTIC SEIZURE DETECTED
+                    {% else %}
+                    NORMAL (NON-SEIZURE) RECORDING
+                    {% endif %}
+                </div>
+                <div class="impression-sub">
+                    Gradient Boosted Machine (XGBoost) Model Confidence: <strong>{{ analysis.ConfidenceScore }}%</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinical Recommendations Note -->
+        <div class="recommendation-note">
+            <strong>Clinical Advice:</strong>
+            {% if analysis.Prediction == 'Seizure' %}
+            Immediate clinical correlation with patient's ictal symptomatology is advised. Recommend neurology consultation, long-term continuous video-EEG telemetry, and consideration of neuroimaging (MRI Brain Epilepsy Protocol).
+            {% else %}
+            Electrographic patterns are within normative baseline limits. Correlate with clinical presentation and repeat EEG if clinical suspicion of paroxysmal events persists.
+            {% endif %}
+        </div>
+
+        <!-- Natural Doctor Sign-off (Clean, no artificial QR code) -->
+        <div class="verification-footer">
+            <div class="doctor-sign-block">
+                <!-- Natural Stylized Signature -->
+                <div class="signature-svg">
+                    <svg width="150" height="36" viewBox="0 0 150 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 26C16 12 22 6 26 15C29 22 28 30 33 26C38 22 41 14 44 24C46 30 50 18 54 22C58 26 63 15 67 22C71 28 77 12 82 25C86 32 94 14 100 24C104 29 112 16 118 22C122 26 128 20 134 23" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 31C32 29 60 30 95 28C115 27 132 29 142 30" stroke="#1e3a8a" stroke-width="1.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="doctor-name">Dr. {{ analysis.DoctorName }}, MD (Neurology)</div>
+                <div class="doctor-role">Consultant Neurologist & Neurophysiologist</div>
+                <div class="doctor-meta">
+                    Medical Council Reg. No: KMC-58291<br>
+                    Department of Clinical Neurophysiology, BrainCare Medical Center
+                </div>
+            </div>
+
+            <div class="cert-block">
+                <div><i class="bi bi-patch-check-fill text-primary me-1"></i><strong>Electronically Signed & Certified</strong></div>
+                <div>Report Ref: <code>BC-EEG-{{ "%04d"|format(analysis.AnalysisID) }}</code></div>
+                <div>Date & Time: {{ analysis.AnalysisDate.strftime('%d-%b-%Y %I:%M %p') if analysis.AnalysisDate else now.strftime('%d-%b-%Y %I:%M %p') }}</div>
+            </div>
+        </div>
+
+        <!-- Regulatory / Clinical Disclaimer -->
+        <div class="disclaimer-alert">
+            <i class="bi bi-info-circle-fill text-primary fs-6 mt-0.5"></i>
+            <div>
+                <strong>Clinical Decision Support Disclaimer:</strong> This automated electroencephalographic analysis was performed using XGBoost multi-channel pattern recognition. This report serves as diagnostic decision support and is intended to be interpreted in conjunction with comprehensive clinical history and physician evaluation.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

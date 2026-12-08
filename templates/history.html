@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}EEG Analysis History - BrainCare AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold mb-1">EEG Analysis History</h3>
+        <p class="text-muted mb-0">Review past EEG diagnostic tests and classification records</p>
+    </div>
+    <a href="{{ url_for('upload_eeg') }}" class="btn btn-primary">
+        <i class="bi bi-upload me-1"></i> New Analysis
+    </a>
+</div>
+
+<!-- Search & Filter Controls -->
+<div class="card p-3 mb-3 shadow-sm border-0">
+    <form method="GET" action="{{ url_for('history') }}" class="row g-2 align-items-center">
+        {% if patient_id %}
+        <input type="hidden" name="patient_id" value="{{ patient_id }}">
+        {% endif %}
+        <div class="col-md-5">
+            <div class="input-group input-group-sm">
+                <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
+                <input type="text" name="search" class="form-control" placeholder="Search by Patient Name or EEG Recording..." value="{{ search or '' }}">
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select name="filter" class="form-select form-select-sm">
+                <option value="">-- All Diagnostic Results --</option>
+                <option value="Seizure" {% if status_filter == 'Seizure' %}selected{% endif %}>Seizure Positive Only</option>
+                <option value="Non-Seizure" {% if status_filter == 'Non-Seizure' %}selected{% endif %}>Non-Seizure / Normal Only</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary btn-sm px-3 flex-grow-1">Apply Filter</button>
+            {% if search or status_filter or patient_id %}
+            <a href="{{ url_for('history') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        {% if analyses %}
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">ID</th>
+                        <th>Patient Name</th>
+                        <th>EEG File Name</th>
+                        <th>Prediction</th>
+                        <th>Confidence</th>
+                        <th>Analysis Date</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in analyses %}
+                    <tr>
+                        <td class="ps-4 text-muted">#{{ item.AnalysisID }}</td>
+                        <td>
+                            <a href="{{ url_for('history', patient_id=item.PatientID) }}" class="fw-bold text-dark text-decoration-none">
+                                {{ item.PatientName }}
+                            </a>
+                        </td>
+                        <td><code>{{ item.FileName }}</code></td>
+                        <td>
+                            {% if item.Prediction == 'Seizure' %}
+                            <span class="badge bg-danger text-white px-3 py-1 rounded-pill shadow-sm">
+                                <i class="bi bi-exclamation-circle me-1"></i> Seizure
+                            </span>
+                            {% else %}
+                            <span class="badge bg-success text-white px-3 py-1 rounded-pill shadow-sm">
+                                <i class="bi bi-check-circle me-1"></i> Non-Seizure
+                            </span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="fw-semibold">{{ item.ConfidenceScore }}%</span>
+                        </td>
+                        <td class="text-muted small">
+                            {{ item.AnalysisDate.strftime('%b %d, %Y %I:%M %p') if item.AnalysisDate else 'N/A' }}
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <a href="{{ url_for('result', analysis_id=item.AnalysisID) }}" class="btn btn-outline-primary" title="View Details">
+                                    <i class="bi bi-eye me-1"></i> Result
+                                </a>
+                                <a href="{{ url_for('report', analysis_id=item.AnalysisID) }}" target="_blank" class="btn btn-outline-info" title="Printable Clinical Report">
+                                    <i class="bi bi-file-earmark-medical me-1"></i> Report
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="bi bi-clock-history display-4 text-muted"></i>
+            <p class="text-muted mt-2">No analysis history found.</p>
+            <a href="{{ url_for('upload_eeg') }}" class="btn btn-primary btn-sm">Upload EEG File</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

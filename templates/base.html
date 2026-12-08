@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}BrainCare AI - EEG Clinical Decision Support System{% endblock %}</title>
+    <!-- Standard Bootstrap 5 CSS (Hospital Blue & White Theme) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom Application CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            color: #333333;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: #0d6efd !important;
+            border-bottom: 2px solid #0b5ed7;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: #ffffff !important;
+        }
+        .nav-link {
+            color: #e8f0fe !important;
+            font-weight: 500;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #ffffff !important;
+            text-decoration: underline;
+        }
+        .card {
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            background-color: #ffffff;
+        }
+        .card-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+        .stat-box {
+            border-left: 4px solid #0d6efd;
+            background: #ffffff;
+        }
+        footer {
+            margin-top: auto;
+            background: #ffffff;
+            border-top: 1px solid #dee2e6;
+            padding: 15px 0;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hospital Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark py-2">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('dashboard') if session.get('doctor_id') else url_for('login') }}">
+                <i class="bi bi-heart-pulse-fill me-2"></i>
+                <span>BrainCare AI</span>
+            </a>
+            
+            {% if session.get('doctor_id') %}
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarContent">
+                <ul class="navbar-nav me-auto ms-4">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">
+                            <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'patient' in request.endpoint %}active{% endif %}" href="{{ url_for('patients') }}">
+                            <i class="bi bi-people me-1"></i> Patients
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'upload_eeg' %}active{% endif %}" href="{{ url_for('upload_eeg') }}">
+                            <i class="bi bi-upload me-1"></i> Upload EEG
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}">
+                            <i class="bi bi-clock-history me-1"></i> History
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center text-white">
+                    <span class="me-3 small">
+                        <i class="bi bi-person-circle me-1"></i> Dr. {{ session.get('doctor_name') }}
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline-light btn-sm">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container my-4">
+        <!-- Flash Alert Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Hospital Footer -->
+    <footer class="text-center small">
+        <div class="container">
+            <strong>BrainCare AI</strong> – An Intelligent EEG-Based Clinical Decision Support System for Epileptic Seizure Detection<br>
+            <span class="text-muted">Clinical Decision Support Portal</span>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

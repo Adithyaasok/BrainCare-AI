@@ -1,0 +1,37 @@
+# Python & IDE caches
+__pycache__/
+*.py[cod]
+*.pyo
+.vscode/
+.idea/
+.env
+venv/
+.venv/
+
+# Runtime uploads & large raw EEG datasets (.edf)
+uploads/
+sample_eeg/
+*.edf
+
+# Scratch reference assets & duplicate root images
+ref_images/
+extracted_sdd_img_*.png
+braincare_architecture.png
+confusion_matrix_and_roc.png
+eeg_waveform_and_welch_psd.png
+sprint*_burndown.png
+report_images/sprint*_burndown.png
+report_images/scrum_*.jpeg
+report_images/logo.jpeg
+
+# One-off Word report & chart generation helper scripts
+build_mits_word_report*.py
+create_word_report.py
+prepare_images.py
+generate_arch_diagram.py
+generate_burndown_charts.py
+generate_report_charts.py
+
+# OS files
+.DS_Store
+Thumbs.db

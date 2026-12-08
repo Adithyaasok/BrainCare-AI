@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Diagnosis Results - BrainCare AI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-9 col-lg-8">
+        <!-- Diagnosis Banner Card -->
+        <div class="card shadow-sm border-0 mb-4 text-center overflow-hidden">
+            {% if analysis.Prediction == 'Seizure' %}
+            <div class="p-4 bg-danger text-white">
+                <i class="bi bi-exclamation-triangle-fill display-3 mb-2 d-block"></i>
+                <h2 class="fw-bold mb-1">EPILEPTIC SEIZURE DETECTED</h2>
+                <p class="mb-0 text-white-50">Abnormal paroxysmal brainwave patterns identified by XGBoost classifier</p>
+            </div>
+            {% else %}
+            <div class="p-4 bg-success text-white">
+                <i class="bi bi-check-circle-fill display-3 mb-2 d-block"></i>
+                <h2 class="fw-bold mb-1">NORMAL / NON-SEIZURE</h2>
+                <p class="mb-0 text-white-50">No epileptic discharge patterns detected across recording epochs</p>
+            </div>
+            {% endif %}
+
+            <div class="card-body p-4">
+                <!-- Confidence Score Gauge -->
+                <div class="row justify-content-center my-3">
+                    <div class="col-md-6 text-center">
+                        <h6 class="text-muted small text-uppercase fw-semibold mb-2">Model Confidence Score</h6>
+                        <div class="display-5 fw-bold {% if analysis.Prediction == 'Seizure' %}text-danger{% else %}text-success{% endif %} mb-2">
+                            {{ analysis.ConfidenceScore }}%
+                        </div>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar {% if analysis.Prediction == 'Seizure' %}bg-danger{% else %}bg-success{% endif %}" 
+                                 role="progressbar" 
+                                 style="width: {{ analysis.ConfidenceScore }}%;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <!-- Patient & Test Details -->
+                <div class="row text-start g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3">
+                            <h6 class="fw-bold text-dark mb-2"><i class="bi bi-person me-1 text-primary"></i> Patient Information</h6>
+                            <div class="small mb-1"><strong>Name:</strong> {{ analysis.PatientName }}</div>
+                            <div class="small mb-1"><strong>Age / Gender:</strong> {{ analysis.Age }} years &bull; {{ analysis.Gender }}</div>
+                            <div class="small mb-1"><strong>Patient ID:</strong> #{{ analysis.PatientID }}</div>
+                            <div class="small text-muted mt-2"><strong>Clinical History:</strong> {{ analysis.MedicalHistory or 'None noted' }}</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded-3">
+                            <h6 class="fw-bold text-dark mb-2"><i class="bi bi-file-earmark-medical me-1 text-primary"></i> Recording Details</h6>
+                            <div class="small mb-1"><strong>File Name:</strong> <code>{{ analysis.FileName }}</code></div>
+                            <div class="small mb-1"><strong>Analyzed By:</strong> Dr. {{ analysis.DoctorName }}</div>
+                            <div class="small mb-1"><strong>Date & Time:</strong> {{ analysis.AnalysisDate.strftime('%b %d, %Y %I:%M %p') if analysis.AnalysisDate else 'N/A' }}</div>
+                            <div class="small text-muted mt-2"><strong>Algorithm:</strong> XGBoost Multi-Domain (Welch PSD + Waveforms)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary px-3">
+                        <i class="bi bi-grid me-1"></i> Dashboard
+                    </a>
+                    <a href="{{ url_for('report', analysis_id=analysis.AnalysisID) }}" target="_blank" class="btn btn-info text-white px-3">
+                        <i class="bi bi-file-earmark-medical me-1"></i> View Clinical Report
+                    </a>
+                    <a href="{{ url_for('upload_eeg') }}" class="btn btn-primary px-3">
+                        <i class="bi bi-upload me-1"></i> Upload Another EEG
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
